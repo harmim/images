@@ -30,11 +30,11 @@ test('DI ImagesExtension - valid configuration.', static function (): void {
 					img-small:
 						width: 50
 						height: 50
-						transform: ::constant(Harmim\Images\Resize::Cover)
+						transform: Harmim\Images\Resize::Cover
 					foo:
 						transform:
-							- ::constant(Harmim\Images\Resize::Cover)
-							- ::constant(Harmim\Images\Resize::Stretch)
+							- Harmim\Images\Resize::Cover
+							- Harmim\Images\Resize::Stretch
 		', 'neon'));
 	$compiler->getContainerBuilder()->addFactoryDefinition('latte.latteFactory')
 		->setImplement(Nette\Bridges\ApplicationLatte\LatteFactory::class)
@@ -155,6 +155,6 @@ test('DI ImagesExtension - invalid configuration.', static function (): void {
 		images:
 			types:
 				foo:
-					transform: [::constant(Harmim\Images\Resize::Cover), 42]
+					transform: [Harmim\Images\Resize::Cover, 42]
 	'), Nette\DI\InvalidConfigurationException::class);
 });

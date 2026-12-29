@@ -189,7 +189,7 @@ readonly class ImageStorage
 	 */
 	final public function getSubDir(string $fileName): string
 	{
-		return (string) (ord(substr($fileName, 0, 1)) % 42);
+		return (string) (ord($fileName[0] ?? "\0") % 42);
 	}
 
 
@@ -212,7 +212,7 @@ readonly class ImageStorage
 	private function createImage(
 		string $srcPath,
 		string $destPath,
-		Harmim\Images\Config\Config $config = null,
+		?Harmim\Images\Config\Config $config = null,
 	): array
 	{
 		if ($config === null) {

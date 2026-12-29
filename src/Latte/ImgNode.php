@@ -73,7 +73,6 @@ class ImgNode extends Latte\Compiler\Nodes\StatementNode
 		if ($this->isNattribute) {
 			$escaper = $context->beginEscape();
 			$escaper->enterHtmlAttribute();
-			$escaper->enterHtmlAttributeQuote();
 			$res = sprintf(
 				'echo \' src="\' . %s::imgLink(%s, %s, $imageStorage) . \'"\';',
 				static::class,
