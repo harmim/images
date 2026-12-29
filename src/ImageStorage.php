@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Harmim\Images;
 
@@ -169,11 +167,7 @@ readonly class ImageStorage
 		) {
 			[$width, $height] = $size;
 		} else {
-			[$width, $height] = $this->createImage(
-				$srcPath,
-				$destPath,
-				$config,
-			);
+			[$width, $height] = $this->createImage($srcPath, $destPath, $config);
 		}
 
 		return new Image(
@@ -239,8 +233,9 @@ readonly class ImageStorage
 
 
 	/**
+	 * @param  ?Nette\Utils\ImageType::*  $type
 	 * @param-out  Nette\Utils\Image  $image
-	 * @param-out  ?int  $type
+	 * @param-out  ?Nette\Utils\ImageType::*  $type
 	 */
 	private function transformImage(
 		Nette\Utils\Image &$image,
@@ -289,8 +284,9 @@ readonly class ImageStorage
 
 
 	/**
+	 * @param  ?Nette\Utils\ImageType::*  $type
 	 * @param-out  Nette\Utils\Image  $image
-	 * @param-out  ?int  $type
+	 * @param-out  Nette\Utils\ImageType::PNG  $type
 	 */
 	private function transformExact(
 		Nette\Utils\Image &$image,
@@ -300,16 +296,13 @@ readonly class ImageStorage
 	): void
 	{
 		if ($this->isTransparentPng($srcPath)) {
-			$color = Nette\Utils\Image::rgb(255, 255, 255, 127);
+			$color = Nette\Utils\ImageColor::rgb(255, 255, 255, 0);
 		} else {
-			$color = Nette\Utils\Image::rgb(255, 255, 255);
+			$color = Nette\Utils\ImageColor::rgb(255, 255, 255);
 		}
 
-		$blank = Nette\Utils\Image::fromBlank(
-			$config->width,
-			$config->height,
-			$color,
-		);
+		assert($config->width > 0 && $config->height > 0);
+		$blank = Nette\Utils\Image::fromBlank($config->width, $config->height, $color);
 		$image->resize($config->width, null);
 		$image->resize(null, $config->height);
 		$blank->place(

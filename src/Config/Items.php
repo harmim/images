@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Harmim\Images\Config;
 
@@ -52,11 +50,6 @@ readonly class Items
 	];
 
 
-	/**
-	 * @param  Harmim\Images\Resize|list<Harmim\Images\Resize>  $transform
-	 * @param  list<string>  $allowedImgTagAttrs
-	 * @param  array<string, scalar>  $imgTagAttrs
-	 */
 	public function __construct(
 		private string $wwwDir = self::Defaults['wwwDir'],
 		private string $imagesDir = self::Defaults['imagesDir'],
@@ -66,10 +59,13 @@ readonly class Items
 		private int $width = self::Defaults['width'],
 		private int $height = self::Defaults['height'],
 		private int $compression = self::Defaults['compression'],
+		/** @var Harmim\Images\Resize|list<Harmim\Images\Resize> */
 		private Harmim\Images\Resize|array $transform =
 			self::Defaults['transform'],
+		/** @var list<string> */
 		private array $allowedImgTagAttrs =
 			self::Defaults['allowedImgTagAttrs'],
+		/** @var array<string, scalar> */
 		private array $imgTagAttrs = self::Defaults['imgTagAttrs'],
 		private bool $lazy = self::Defaults['lazy'],
 	) {
@@ -212,15 +208,17 @@ readonly class Items
 					static fn(
 						mixed $v,
 						mixed $k,
-					): bool => is_string($k) && is_scalar($v)
+					): bool => is_string($k) && is_scalar($v),
 				),
 			);
 			$imgTagAttrs = $array['imgTagAttrs'];
 		} else {
+			/** @var list<string> $allowed */
+			$allowed = $array['allowedImgTagAttrs'];
 			$imgTagAttrs = array_filter(
 				$array,
-				static function (mixed $v, string $k) use ($array): bool {
-					foreach ($array['allowedImgTagAttrs'] as $attr) {
+				static function (mixed $v, string $k) use ($allowed): bool {
+					foreach ($allowed as $attr) {
 						if (str_starts_with($k, $attr)) {
 							assert(is_scalar($v));
 							return true;
@@ -232,7 +230,13 @@ readonly class Items
 				ARRAY_FILTER_USE_BOTH,
 			);
 		}
-		/** @var array<string, scalar> $imgTagAttrs */
+		/**
+		 * @var array<string, scalar> $imgTagAttrs
+		 * @var Harmim\Images\Resize|list<Harmim\Images\Resize> $transform
+		 */
+		$transform = $array['transform'];
+		/** @var list<string> $allowedImgTagAttrs */
+		$allowedImgTagAttrs = $array['allowedImgTagAttrs'];
 
 		return new self(
 			wwwDir: $array['wwwDir'],
@@ -243,8 +247,8 @@ readonly class Items
 			width: $array['width'],
 			height: $array['height'],
 			compression: $array['compression'],
-			transform: $array['transform'],
-			allowedImgTagAttrs: $array['allowedImgTagAttrs'],
+			transform: $transform,
+			allowedImgTagAttrs: $allowedImgTagAttrs,
 			imgTagAttrs: $imgTagAttrs,
 			lazy: $array['lazy'],
 		);
@@ -257,6 +261,9 @@ readonly class Items
 	 */
 	public function toArray(): array
 	{
-		return get_object_vars($this);
+		/** @var array<string, mixed> $properties */
+		$properties = get_object_vars($this);
+
+		return $properties;
 	}
 }

@@ -1,0 +1,12 @@
+# Coding standard of the project: the Nette Coding Standard checked by DressCode (https://dresscode.run).
+# The target PHP version (8.2) is read from composer.json.
+
+use: nette
+
+paths:
+	- src
+	- tests
+
+phpdoc:
+	# The Nette standard without '@author', which every class of this project carries.
+	forbiddenAnnotations: ['@access', '@copyright', '@created', '@license', '@package', '@since', '@subpackage', '@todo', '@version']

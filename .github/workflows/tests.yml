@@ -7,10 +7,10 @@ jobs:
     name: Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - run: make tests CI=1
       - if: failure()
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v7
         with:
           name: output
           path: tests/**/output
@@ -19,7 +19,7 @@ jobs:
     name: Tests Coverage
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - run: |
           echo "repo_token: ${{ secrets.GITHUB_TOKEN }}" >> \
             tests/.coveralls.github-actions.yml
