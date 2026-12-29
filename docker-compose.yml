@@ -1,8 +1,9 @@
-version: '3'
-
 services:
   php:
-    build: ./docker/php
+    build:
+      context: ./docker/php
+      args:
+        PHP_VERSION: ${PHP_VERSION:-8.5}
     tty: true
     working_dir: /app
     volumes:

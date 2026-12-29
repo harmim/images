@@ -1,8 +1,6 @@
-<?php
+<?php declare(strict_types=1);
 
 /** @noinspection PhpUndefinedClassInspection */
-
-declare(strict_types=1);
 
 namespace Harmim\Images;
 

@@ -1,7 +1,4 @@
-<?php
-
-declare(strict_types=1);
-
+<?php declare(strict_types=1);
 
 require __DIR__
 	. DIRECTORY_SEPARATOR
@@ -35,7 +32,7 @@ define(
 Nette\Utils\FileSystem::createDir(dirname(TEMP_DIR));
 Tester\Helpers::purge(TEMP_DIR);
 
-const IMAGES_EXTENSION_CONFIG = [
+const ImagesExtensionConfig = [
 	'wwwDir' => TEMP_DIR,
 	'placeholder' => 'noimg.png',
 	'types' => [

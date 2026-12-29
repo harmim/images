@@ -4,15 +4,15 @@ on: [push, pull_request]
 
 jobs:
   code-checker:
-    name: Code Checker
+    name: Nette Code Checker
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - run: make code-checker CI=1
 
   coding-standard:
     name: Coding Standard
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - run: make coding-standard CI=1

@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Harmim\Images\Config;
 
@@ -27,7 +25,9 @@ readonly class Config extends Items
 
 
 	/**
-	 * @param  array<string, Items>  $types
+	 * @param  Harmim\Images\Resize|list<Harmim\Images\Resize>  $transform
+	 * @param  list<string>  $allowedImgTagAttrs
+	 * @param  array<string, scalar>  $imgTagAttrs
 	 */
 	public function __construct(
 		string $wwwDir = self::Defaults['wwwDir'],
@@ -42,6 +42,7 @@ readonly class Config extends Items
 		array $allowedImgTagAttrs = self::Defaults['allowedImgTagAttrs'],
 		array $imgTagAttrs = self::Defaults['imgTagAttrs'],
 		bool $lazy = self::Defaults['lazy'],
+		/** @var array<string, Items> */
 		private array $types = self::Defaults['types'],
 		private ?string $type = self::Defaults['type'],
 		private ?string $destDir = self::Defaults['destDir'],
@@ -109,9 +110,11 @@ readonly class Config extends Items
 				mixed $type,
 			) use ($array): parent {
 				assert(is_string($type) && is_array($typeItems));
+				/** @var array<string, mixed> $typeItems */
 				return parent::fromArray($typeItems + $array);
 			},
 		);
+		/** @var array<string, Items> $types */
 		$type = isset($array['type']) && is_string($array['type'])
 			? $array['type']
 			: null;
@@ -175,7 +178,7 @@ readonly class Config extends Items
 
 		$merged = $options + $typeConfig + $this->toArray();
 
-		if (isset($merged['imgTagAttrs'])) {
+		if (isset($merged['imgTagAttrs']) && is_array($merged['imgTagAttrs'])) {
 			$merged['imgTagAttrs'] = array_filter(
 				$options,
 				static function (mixed $v, string $k) use ($merged): bool {

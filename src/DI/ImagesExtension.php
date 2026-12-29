@@ -1,6 +1,4 @@
-<?php
-
-declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace Harmim\Images\DI;
 
@@ -72,6 +70,7 @@ class ImagesExtension extends Nette\DI\CompilerExtension
 
 		if (isset($this->config->wwwDir) && is_string($this->config->wwwDir)) {
 			/** @noinspection PhpInternalEntityUsedInspection */
+			// @phpstan-ignore staticMethod.internalClass (no public API expands parameters at this point)
 			$this->config->wwwDir = Nette\DI\Helpers::expand(
 				$this->config->wwwDir,
 				$this->getContainerBuilder()->parameters,
@@ -87,13 +86,11 @@ class ImagesExtension extends Nette\DI\CompilerExtension
 
 	public function beforeCompile(): void
 	{
-		$latteFactory = $this->getContainerBuilder()->getDefinitionByType(
-			Nette\Bridges\ApplicationLatte\LatteFactory::class,
-		);
+		$latteFactory = $this->getContainerBuilder()->getDefinitionByType(Nette\Bridges\ApplicationLatte\LatteFactory::class);
 		assert($latteFactory instanceof Nette\DI\Definitions\FactoryDefinition);
 		$latteFactory->getResultDefinition()->addSetup(
 			'addExtension',
-			[new Harmim\Images\Latte\ImagesExtension()],
+			[new Harmim\Images\Latte\ImagesExtension],
 		);
 	}
 }

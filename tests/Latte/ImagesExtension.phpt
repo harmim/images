@@ -57,12 +57,12 @@ final class ImagesExtension extends Tester\TestCase
 		);
 
 		$this->imageStorage = new Harmim\Images\ImageStorage(
-			IMAGES_EXTENSION_CONFIG,
+			ImagesExtensionConfig,
 		);
 
-		$this->defaultWidth = IMAGES_EXTENSION_CONFIG['width'];
-		$this->defaultHeight = IMAGES_EXTENSION_CONFIG['height'];
-		$this->imagesDir = IMAGES_EXTENSION_CONFIG['imagesDir'];
+		$this->defaultWidth = ImagesExtensionConfig['width'];
+		$this->defaultHeight = ImagesExtensionConfig['height'];
+		$this->imagesDir = ImagesExtensionConfig['imagesDir'];
 
 		Nette\Utils\FileSystem::copy(
 			TEMP_DIR
@@ -175,7 +175,7 @@ final class ImagesExtension extends Tester\TestCase
 			. DIRECTORY_SEPARATOR
 			. $this->imagesDir
 			. DIRECTORY_SEPARATOR
-			. IMAGES_EXTENSION_CONFIG['origDir']
+			. ImagesExtensionConfig['origDir']
 			. DIRECTORY_SEPARATOR
 			. $this->fileSubDir
 			. DIRECTORY_SEPARATOR
@@ -443,7 +443,7 @@ final class ImagesExtension extends Tester\TestCase
 			DIRECTORY_SEPARATOR
 			. $this->imagesDir
 			. DIRECTORY_SEPARATOR
-			. IMAGES_EXTENSION_CONFIG['compressionDir']
+			. ImagesExtensionConfig['compressionDir']
 			. DIRECTORY_SEPARATOR
 			. $this->fileSubDir
 			. DIRECTORY_SEPARATOR

@@ -9,21 +9,24 @@ VENDOR_DIR := vendor
 VENDOR_BIN_DIR := $(VENDOR_DIR)/bin
 
 CODE_CHECKER := nette/code-checker
-CODE_CHECKER_VERSION := ~3.3.0
-CODE_CHECKER_DIR := $(TEMP_DIR)/code-checker
+CODE_CHECKER_VERSION := ~3.5.0
+CODE_CHECKER_DIR := $(TEMP_DIR)/code-checker-3.5
 
-CODING_STANDARD := nette/coding-standard
-CODING_STANDARD_VERSION := ~3.3.2
-CODING_STANDARD_DIR := $(TEMP_DIR)/coding-standard
+DRESSCODE := dresscode/dresscode
+DRESSCODE_VERSION := ~1.4.2
+DRESSCODE_DIR := $(TEMP_DIR)/dresscode-1.4
 
 COVERALLS := php-coveralls/php-coveralls
 COVERALLS_VERSION := ^2.5
 COVERALLS_DIR := $(TEMP_DIR)/coveralls
 
+# Compose v2 is a docker subcommand, older installations have only the standalone binary.
+DOCKER_COMPOSE := $(shell docker compose version > /dev/null 2>&1 && printf "docker compose" || printf docker-compose)
+
 ifeq ($(CI), 1)
 	CI_DOCKER_FLAGS := -T
 endif
-DOCKER_PHP := docker-compose exec $(CI_DOCKER_FLAGS) php
+DOCKER_PHP := $(DOCKER_COMPOSE) exec $(CI_DOCKER_FLAGS) php
 
 
 .PHONY: install
@@ -55,19 +58,17 @@ endif
 
 .PHONY: coding-standard-install
 coding-standard-install: docker-compose-php
-ifeq ($(wildcard $(CODING_STANDARD_DIR)/.), )
-	$(DOCKER_PHP) composer create-project $(CODING_STANDARD) \
-		$(CODING_STANDARD_DIR) $(CODING_STANDARD_VERSION) --no-interaction \
-		--no-progress --no-dev
+ifeq ($(wildcard $(DRESSCODE_DIR)/.), )
+	$(DOCKER_PHP) composer create-project $(DRESSCODE) $(DRESSCODE_DIR) \
+		$(DRESSCODE_VERSION) --no-interaction --no-progress --no-dev
 endif
 
 .PHONY: coding-standard
 coding-standard: coding-standard-install docker-compose-php
 ifeq ($(FIX), 0)
-	$(DOCKER_PHP) ./$(CODING_STANDARD_DIR)/ecs check $(SRC_DIR) $(TESTS_DIR)
+	$(DOCKER_PHP) php $(DRESSCODE_DIR)/bin/dresscode check
 else
-	$(DOCKER_PHP) ./$(CODING_STANDARD_DIR)/ecs check $(SRC_DIR) $(TESTS_DIR) \
-		--fix
+	$(DOCKER_PHP) php $(DRESSCODE_DIR)/bin/dresscode fix
 endif
 
 
@@ -112,4 +113,4 @@ clean:
 
 .PHONY: docker-compose-php
 docker-compose-php:
-	docker-compose up -d php
+	$(DOCKER_COMPOSE) up -d php
