@@ -15,6 +15,13 @@ jobs:
           name: output
           path: tests/**/output
 
+  tests-oldest-php:
+    name: Tests on PHP 8.2
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: make tests CI=1 PHP_VERSION=8.2
+
   tests-coverage:
     name: Tests Coverage
     runs-on: ubuntu-latest

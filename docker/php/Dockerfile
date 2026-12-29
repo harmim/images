@@ -1,4 +1,5 @@
-FROM php:8.2-cli
+ARG PHP_VERSION=8.5
+FROM php:${PHP_VERSION}-cli
 
 RUN apt-get update -y && \
     apt-get install -y \
